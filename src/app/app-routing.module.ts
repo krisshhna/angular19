@@ -11,6 +11,10 @@ const routes: Routes = [
     loadChildren:()=>import('./module/admin/admin.module').then((x)=>x.AdminModule)
   },
   {
+    path:'courier',
+    loadChildren:()=>import('./module/courier/courier.module').then((y)=>y.CourierModule)
+  },
+  {
     path:'tailor',
     loadChildren:()=>import('./module/tailor/tailor.module').then((x)=>x.TailorModule)
   },

@@ -1,0 +1,19 @@
+<mat-toolbar>
+    <button type="button" mat-button (click)="drawer.toggle()">=</button>
+</mat-toolbar>
+
+<mat-drawer-container>
+    <mat-drawer #drawer opened="true" mode="side">
+         <div>
+            <button type="button" mat-button routerLink="/courier/dashboard">DASHBOARD</button> <br/>
+            <button type="button" mat-button routerLink="/courier/courier-register">COURIER</button> <br/>
+            <button type="button" mat-button (click)="logout()">Logout</button> <br/>
+        </div>
+    </mat-drawer>
+
+    <mat-drawer-content>
+        <div style="min-height:800px; padding:20px;">
+            <router-outlet></router-outlet>
+        </div>
+    </mat-drawer-content>
+</mat-drawer-container>

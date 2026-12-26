@@ -1,0 +1,71 @@
+<form [formGroup]="courierRecord">
+    <div class="row">
+        <mat-form-field>
+            <mat-label>Partner Name</mat-label>
+            <input type="text" matInput formControlName="partnerName" (change)="getValue($event)">
+            <mat-error *ngIf="courierRecord.get('partnerName')?.hasError('required')">username is required.</mat-error>
+        </mat-form-field>
+    </div>
+
+    <div class="row">
+        <mat-form-field>
+            <mat-label>Prefix</mat-label>
+            <input type="text" matInput formControlName="prefix">
+            <mat-error *ngIf="courierRecord.get('prefix')?.hasError('required')">Prefix is required.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Integration</mat-label>
+            <input type="text" matInput formControlName="integration">
+            <mat-error *ngIf="courierRecord.get('integration')?.hasError('required')">Integration is required.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Baseurl</mat-label>
+            <input type="text" matInput formControlName="baseUrl">
+            <mat-error *ngIf="courierRecord.get('baseUrl')?.hasError('required')">Base url is required.</mat-error>
+        </mat-form-field>
+    </div>
+
+    <div class="row" formGroupName="authDetails">
+        <mat-form-field>
+            <mat-label>UserName</mat-label>
+            <input type="text" matInput formControlName="userName">
+            <mat-error *ngIf="courierRecord.get('authDetails.userName')?.hasError('required')">UserName is required.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Password</mat-label>
+            <input type="text" matInput formControlName="password">
+            <mat-error *ngIf="courierRecord.get('authDetails.password')?.hasError('required')">Password is required.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Secret Key</mat-label>
+            <input type="text" matInput formControlName="secretKey">
+            <mat-error *ngIf="courierRecord.get('authDetails.secretKey')?.hasError('required')">SecretKey is required.</mat-error>
+        </mat-form-field>
+    </div>
+
+    <div class="row">
+        <mat-form-field>
+            <mat-label>Status</mat-label>
+            <input type="text" matInput formControlName="status">
+        </mat-form-field>
+    </div>
+
+
+    <div formArrayName="apiEndPoint">
+        <div *ngFor="let aep of apiEndPoint.controls; let i=index" [formGroupName]="i">
+            <div class="row">
+                <mat-form-field>
+                    <mat-label>{{aep.get('name')?.value}}</mat-label>
+                    <input type="text" matInput formControlName="value">
+                    <mat-error *ngIf="aep.get('value')?.hasError('required')">{{aep.get('name')?.value}} is required.</mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" (click)="courierSubmit()" [disabled]="!courierRecord.valid" mat-button>Submit</button>
+</form>
